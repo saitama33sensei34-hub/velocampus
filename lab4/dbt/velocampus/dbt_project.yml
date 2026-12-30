@@ -1,0 +1,14 @@
+name: velocampus
+version: "1.0.0"
+config-version: 2
+profile: velocampus
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  velocampus:
+    gold:
+      +materialized: table

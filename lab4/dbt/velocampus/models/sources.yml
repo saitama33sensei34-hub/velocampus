@@ -1,0 +1,44 @@
+version: 2
+
+# Les tables « silver » écrites par Spark au Lab 4 (Parquet dans MinIO).
+# Le préfixe des fichiers vient de la variable d'environnement LAKE_ROOT (s3:// par défaut).
+sources:
+  - name: silver
+    description: "Données nettoyées par Spark (couche silver)"
+    tables:
+      - name: stations
+        meta:
+          external_location: "read_parquet('{{ env_var('LAKE_ROOT', 's3://') }}silver/stations/*.parquet')"
+        columns:
+          - name: station_id
+            tests:
+              - not_null
+              - unique
+
+      - name: trajets
+        meta:
+          external_location: "read_parquet('{{ env_var('LAKE_ROOT', 's3://') }}silver/trajets/**/*.parquet', hive_partitioning=true)"
+        columns:
+          - name: trip_id
+            tests:
+              - not_null
+              - unique
+          - name: station_depart
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('silver', 'stations')
+                    field: station_id
+          - name: type_abonne
+            tests:
+              - accepted_values:
+                  values: ['etudiant', 'personnel', 'visiteur']
+
+      - name: meteo
+        meta:
+          external_location: "read_parquet('{{ env_var('LAKE_ROOT', 's3://') }}silver/meteo/**/*.parquet', hive_partitioning=true)"
+
+      - name: etats_stations
+        meta:
+          external_location: "read_parquet('{{ env_var('LAKE_ROOT', 's3://') }}silver/etats_stations/**/*.parquet', hive_partitioning=true)"

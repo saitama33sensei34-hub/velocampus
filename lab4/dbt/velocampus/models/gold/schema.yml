@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: usage_station_jour
+    description: "Départs et durée moyenne par station et par jour."
+  - name: usage_vs_meteo
+    description: "Trajets par heure, avec la météo correspondante."
+  - name: tension_stations
+    description: "Part du temps où chaque station est vide ou pleine, par heure du jour."
+  # ✏️ Lab 4, partie B2 : décrivez les colonnes et ajoutez vos tests ici
+  #    (exemple : not_null sur station_id, unique sur cle_station_jour).
